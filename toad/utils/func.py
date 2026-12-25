@@ -291,7 +291,7 @@ def _get_clip_value(params):
 
 def diff_time(base, target, format = 'mixed', time = 'day'):
     # if base is not a datetime list
-    if not np.issubdtype(base.dtype, np.datetime64):
+    if not pd.api.types.is_datetime64_any_dtype(base.dtype):
         base = pd.to_datetime(base, format = format, cache = True)
 
     target = pd.to_datetime(target, format = format, cache = True)
