@@ -56,7 +56,7 @@ def badrate_plot(frame, x = None, target = 'target', by = None,
     table['badrate'] = table['sum'] / table['count']
 
     # set number dtype to object
-    if np.issubdtype(table[x].dtype, np.number):
+    if pd.api.types.is_numeric_dtype(table[x].dtype) and not pd.api.types.is_bool_dtype(table[x].dtype):
         table[x] = table[x].astype(str)
 
 
